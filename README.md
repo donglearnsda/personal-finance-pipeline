@@ -13,9 +13,9 @@ Built as a portfolio project to demonstrate **Analytics Engineering** skills: db
 
 ## 🤝 About this project
 
-This project was built as a **vibe coding** exercise — the overall system design, product requirements, and domain logic (Vietnamese banking formats, spending buckets, financial goals) were defined by **Nguyen Van Dong** ([@donglearnsda](https://github.com/donglearnsda)). The implementation was carried out collaboratively with [Claude Code](https://claude.ai/claude-code) (Anthropic), which handled the bulk of code writing, debugging, and architecture decisions under the author's direction.
+This project was built as a **vibe coding** exercise — the overall system design, product requirements, and domain logic (Vietnamese banking formats, spending buckets, financial goals) were defined by me [@donglearnsda](https://github.com/donglearnsda). The implementation was carried out collaboratively with [Claude Code](https://claude.ai/claude-code) (Anthropic), which handled the bulk of code writing, debugging, and architecture decisions under the author's direction.
 
-**Nguyen Van Dong's contributions:**
+**My contributions:**
 - Defined all product requirements, spending categories, and financial logic
 - Provided real-world domain knowledge (VCB/Timo email formats, Vietnamese banking context)
 - Made all architectural decisions (tech stack, schema design, budget rules)
