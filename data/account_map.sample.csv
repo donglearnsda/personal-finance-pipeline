@@ -1,0 +1,10 @@
+account_number,name,description,bucket
+0901000001,FRIEND A,chuyển tiền sân bóng,Fixed Cost
+0902000002,FRIEND B,chuyển tiền sân bóng,Fixed Cost
+19033000000001,FRIEND C,chuyển tiền sân bóng,Fixed Cost
+19036000000002,GROCERY STORE,chuyển tiền mua đồ tạp hóa,Variable Cost
+PAY2DN0000000001,SECURITIES COMPANY,chuyển/nhận tiền đầu tư chứng khoán,Saving
+002290000000001,YOUR NAME-SECURITIES,chuyển/nhận tiền đầu tư chứng khoán,Saving
+031000001,TEA VENDOR,chuyển tiền nước trà đá,Variable Cost
+100000000001,PARKING LOT,chuyển tiền gửi xe,Variable Cost
+0960000001,PAYMENT GATEWAY,ăn uống sinh hoạt,Variable Cost

@@ -1,0 +1,87 @@
+services:
+
+  # ── Streamlit Dashboard ───────────────────────────────────────────────────
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: personal-finance-app:latest
+    container_name: finance_app
+    ports:
+      - "8501:8501"
+    volumes:
+      # DuckDB file lives on the host so data persists across rebuilds
+      - ../data:/app/data
+      # Encrypted Gmail credentials (read-only inside container)
+      - ../secrets:/app/secrets:ro
+    env_file: ../.env
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  # ── Prefect Worker ────────────────────────────────────────────────────────
+  # Picks up flow runs from the Prefect work pool.
+  # Connects to Prefect Cloud by default (set PREFECT_API_URL + PREFECT_API_KEY in .env).
+  # To use self-hosted server instead, uncomment the prefect-server service below
+  # and set PREFECT_API_URL=http://prefect-server:4200/api in .env.
+  worker:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: personal-finance-app:latest
+    container_name: finance_worker
+    command: >
+      sh -c "
+        python -c 'from src.utils.db import DBManager; DBManager().init_schema()' &&
+        prefect worker start --pool personal-finance-pool --type process
+      "
+    volumes:
+      - ../data:/app/data
+      - ../secrets:/app/secrets:ro
+    env_file: ../.env
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ── Prefect Deployment Registration (one-shot) ────────────────────────────
+  # Run once to register both flows with their schedules:
+  #   docker compose run --rm deploy
+  deploy:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: personal-finance-app:latest
+    container_name: finance_deploy
+    command: python docker/deploy_flows.py
+    volumes:
+      - ../data:/app/data
+      - ../secrets:/app/secrets:ro
+    env_file: ../.env
+    profiles: ["deploy"]   # only runs when explicitly called
+
+  # ── Self-hosted Prefect Server (optional) ─────────────────────────────────
+  # Uncomment if you prefer not to use Prefect Cloud.
+  # Also set PREFECT_API_URL=http://prefect-server:4200/api in .env.
+  #
+  # prefect-server:
+  #   image: prefecthq/prefect:2-latest
+  #   container_name: prefect_server
+  #   command: prefect server start --host 0.0.0.0
+  #   ports:
+  #     - "4200:4200"
+  #   volumes:
+  #     - prefect_data:/root/.prefect
+  #   restart: unless-stopped
+  #   healthcheck:
+  #     test: ["CMD", "curl", "-f", "http://localhost:4200/api/health"]
+  #     interval: 15s
+  #     timeout: 5s
+  #     retries: 5
+
+# volumes:
+#   prefect_data:

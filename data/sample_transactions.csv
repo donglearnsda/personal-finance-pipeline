@@ -1,0 +1,21 @@
+id,date,amount,description,account,bucket,confidence,needs_review
+1,2026-06-02,-85000,Bun bo Hue cho bua sang,VCB,Variable Cost,0.95,false
+2,2026-06-03,-45000,Ca phe sua da Highlands,VCB,Variable Cost,0.92,false
+3,2026-06-04,-2500000,Tien nha thang 6,TIMO,Fixed Cost,0.97,false
+4,2026-06-05,-500000,Phi internet Viettel thang 6,TIMO,Fixed Cost,0.98,false
+5,2026-06-07,-120000,Bua trua com van phong,VCB,Variable Cost,0.88,false
+6,2026-06-08,-350000,Tiem cat toc,TIMO,Fixed Cost,0.85,false
+7,2026-06-10,-1400000,Qua cuoi dam cuoi ban,TIMO,Gift,0.94,false
+8,2026-06-12,-65000,Tra chanh + banh mi,VCB,Variable Cost,0.90,false
+9,2026-06-14,-2500000,Emergency fund thang 6,TIMO,Emergency Fund,0.99,false
+10,2026-06-15,-200000,Ao the thao,VCB,Variable Cost,0.82,false
+11,2026-06-16,-500000,Phi dang ky chay bo 10K,TIMO,Sport Event,0.96,false
+12,2026-06-18,-75000,Bun cha Hanoi,VCB,Variable Cost,0.93,false
+13,2026-06-20,-10500000,Saving thang 6,TIMO,Saving,0.99,false
+14,2026-06-21,-300000,Taxi di san bay,VCB,Variable Cost,0.72,true
+15,2026-06-22,-180000,Do an toi McDonald,VCB,Variable Cost,0.89,false
+16,2026-06-23,-2100000,Khach san Da Nang 2 dem,TIMO,Traveling,0.97,false
+17,2026-06-25,-90000,Sinh to bo,VCB,Variable Cost,0.91,false
+18,2026-06-26,-450000,Dang ky Claude Pro,TIMO,Fixed Cost,0.95,false
+19,2026-06-28,-110000,Bua sang pho bo,VCB,Variable Cost,0.90,false
+20,2026-06-30,-500000,Khoan dong doi bong,TIMO,Fixed Cost,0.88,false

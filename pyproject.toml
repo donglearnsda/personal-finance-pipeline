@@ -1,0 +1,29 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = ["-v", "--tb=short", "--strict-markers"]
+markers = [
+    "unit: fast, no I/O",
+    "integration: uses in-memory DuckDB",
+    "slow: calls external APIs",
+]
+
+[tool.coverage.run]
+source = ["src"]
+omit = [
+    "src/flows/*",          # Prefect flows — tested via integration
+    "src/alerts/telegram_notifier.py",  # external I/O
+    "src/ingestion/gmail_client.py",    # external I/O
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+fail_under = 80
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+]

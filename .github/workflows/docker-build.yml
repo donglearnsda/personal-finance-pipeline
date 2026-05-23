@@ -1,0 +1,58 @@
+name: Docker Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:         # allow manual trigger from GitHub UI
+
+concurrency:
+  group: docker-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build image
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      # ── Build (no push) on PRs / develop ───────────────────────────────────
+      - name: Build image (verify Dockerfile)
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: docker/Dockerfile
+          push: false
+          tags: personal-finance-app:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      # ── Push to GHCR on main / tags ─────────────────────────────────────────
+      # Uncomment when you're ready to publish the image.
+      # GHCR is free for public repos and personal accounts.
+      #
+      # - name: Log in to GitHub Container Registry
+      #   if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')
+      #   uses: docker/login-action@v3
+      #   with:
+      #     registry: ghcr.io
+      #     username: ${{ github.actor }}
+      #     password: ${{ secrets.GITHUB_TOKEN }}
+      #
+      # - name: Build and push to GHCR
+      #   if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')
+      #   uses: docker/build-push-action@v5
+      #   with:
+      #     context: .
+      #     file: docker/Dockerfile
+      #     push: true
+      #     tags: |
+      #       ghcr.io/${{ github.repository }}:latest
+      #       ghcr.io/${{ github.repository }}:${{ github.sha }}
+      #     cache-from: type=gha
+      #     cache-to: type=gha,mode=max

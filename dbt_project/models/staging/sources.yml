@@ -1,0 +1,78 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw tables loaded by the Python ingestion pipeline"
+    schema: main
+    tables:
+      - name: raw_transactions
+        description: "Parsed bank email transactions (VCB + Timo)"
+        columns:
+          - name: id
+            description: "Auto-increment primary key"
+            tests: [unique, not_null]
+          - name: email_id
+            description: "Gmail message ID — deduplication key"
+            tests: [unique, not_null]
+          - name: date
+            tests: [not_null]
+          - name: amount
+            tests: [not_null]
+          - name: account
+            tests:
+              - accepted_values:
+                  values: ['VCB', 'TIMO']
+          - name: is_internal
+            tests: [not_null]
+
+      - name: transaction_classifications
+        description: "LLM classification results per transaction"
+        columns:
+          - name: transaction_id
+            tests: [unique, not_null]
+          - name: bucket
+            tests:
+              - not_null
+              - accepted_values:
+                  values:
+                    - Fixed Cost
+                    - Variable Cost
+                    - Gift
+                    - Traveling
+                    - Sport Event
+                    - Buffer
+                    - Emergency Fund
+                    - Saving
+          - name: confidence
+            tests: [not_null]
+
+      - name: budgets
+        description: "Monthly baseline allocation for recurring buckets"
+        columns:
+          - name: month
+            tests: [not_null]
+          - name: bucket
+            tests: [not_null]
+          - name: amount
+            tests: [not_null]
+
+      - name: planned_events
+        description: "Specific named spending events with target amount and expected month (Traveling, Sport Event, Gift)"
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: name
+            tests: [not_null]
+          - name: bucket
+            tests:
+              - not_null
+              - accepted_values:
+                  values: [Traveling, Sport Event, Gift]
+          - name: planned_month
+            tests: [not_null]
+          - name: target_amount
+            tests: [not_null]
+          - name: status
+            tests:
+              - accepted_values:
+                  values: [planned, completed, cancelled]
