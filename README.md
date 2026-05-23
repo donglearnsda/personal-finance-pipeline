@@ -398,7 +398,7 @@ Run `make dbt-docs` to browse the full interactive lineage graph locally.
 
 ---
 
-## 🚨 Alert Rules
+## 🚨 Alert Rules (Example)
 
 Evaluated every Monday by the `weekly-transform` Prefect flow:
 
@@ -407,7 +407,7 @@ Evaluated every Monday by the `weekly-transform` Prefect flow:
 | Emergency Fund progress | Behind monthly 2.5M/month schedule | 🔴 Red if > 1 month behind |
 | Buffer health | Monthly buffer < 30% remaining | 🔴 Red / 🟡 Yellow |
 | Bucket overspending | Any bucket > 120% of monthly budget | 🔴 Red |
-| House purchase rule | Saving ≥ 200M **AND** Emergency Fund ≥ 50M | 🟢 Green when met |
+| House purchase rule | Saving ≥ 500M **AND** Emergency Fund ≥ 100M | 🟢 Green when met |
 
 ---
 
